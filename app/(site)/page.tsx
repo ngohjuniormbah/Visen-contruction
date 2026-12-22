@@ -2,11 +2,43 @@ import { metrics } from "@/lib/company";
 import Link from "next/link";
 import Consultation from "@/components/Consultation";
 import { FieldGallery, Reviews } from "@/components/FieldGallery";
+import { latestViews } from "@/lib/latest-work";
 import { listProjects } from "@/lib/store";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Home" };
+const siteViewsByOriginalImage: Partial<
+  Record<string, (typeof latestViews)[number]>
+> = {
+  "/images/kestrel-center.webp": latestViews[2],
+  "/images/alder-pavilion.webp": latestViews[0],
+  "/images/northgate-hub.webp": latestViews[5],
+  "/images/ridgecrest-residence.webp": latestViews[3],
+};
+
 export default async function Page() {
   const projects = await listProjects(true);
+  const cards = projects.slice(0, 4).map((project) => {
+    const view = siteViewsByOriginalImage[project.image];
+    if (view) {
+      const [file, title, kind, description] = view;
+      return {
+        code: project.code,
+        image: `/images/${file}.webp`,
+        title,
+        alt: description,
+        description,
+        detail: "",
+        label: kind,
+      };
+    }
+    return {
+      ...project,
+      alt: project.title,
+      label: [project.sector, project.scale, project.phase]
+        .filter(Boolean)
+        .join(" · "),
+    };
+  });
   return (
     <main className="flex-1">
       <section className="relative overflow-hidden hero">
@@ -70,7 +102,10 @@ export default async function Page() {
           </Link>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-16 flex flex-col gap-16">
+      <section
+        id="services"
+        className="scroll-mt-20 max-w-7xl mx-auto px-6 lg:px-8 py-16 flex flex-col gap-16"
+      >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-light-outline-variant pb-8">
           <div className="flex flex-col gap-2">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
@@ -92,17 +127,17 @@ export default async function Page() {
           <div className="lg:col-span-6">
             <div className="group relative overflow-hidden rounded">
               <img
-                src="/images/concrete-formwork.webp"
-                alt="Structural concrete formwork and steel reinforcement at an active Visen Construction site"
+                src={`/images/${latestViews[4][0]}.webp`}
+                alt={latestViews[4][3]}
                 className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-dark-background/75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-6 pointer-events-none">
                 <span className="font-mono text-mono-md text-dark-on-surface-variant uppercase">
-                  SELF-PERFORMED
+                  SITE PHOTOGRAPH
                 </span>
                 <span className="font-headline text-title-lg text-dark-on-surface">
-                  Structural Concrete &amp; Steel Formwork
+                  Concrete Beams &amp; Timber Supports
                 </span>
               </div>
             </div>
@@ -166,24 +201,27 @@ export default async function Page() {
           <div className="lg:col-span-6">
             <div className="group relative overflow-hidden rounded">
               <img
-                src="/images/commissioned-architecture.webp"
-                alt="Completed modern concrete and walnut timber commercial building delivered by Visen Construction"
+                src={`/images/${latestViews[1][0]}.webp`}
+                alt={latestViews[1][3]}
                 className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-dark-background/75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-6 pointer-events-none">
                 <span className="font-mono text-mono-md text-dark-on-surface-variant uppercase">
-                  TURNKEY DELIVERY
+                  ARCHITECTURAL RENDERING
                 </span>
                 <span className="font-headline text-title-lg text-dark-on-surface">
-                  Commissioned Commercial Architecture
+                  Roof Terrace Design
                 </span>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 flex flex-col gap-10">
+      <section
+        id="projects"
+        className="scroll-mt-20 max-w-7xl mx-auto px-6 lg:px-8 pb-16 flex flex-col gap-10"
+      >
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
             Our Projects
@@ -213,7 +251,7 @@ export default async function Page() {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {projects.slice(0, 4).map((p) => (
+          {cards.map((p) => (
             <article
               key={p.code}
               className="group bg-light-surface-container-lowest rounded-md overflow-hidden flex flex-col h-full"
@@ -222,7 +260,7 @@ export default async function Page() {
                 <div className="relative overflow-hidden">
                   <img
                     src={p.image}
-                    alt={p.title}
+                    alt={p.alt}
                     className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
                   />
@@ -232,7 +270,7 @@ export default async function Page() {
               <div className="p-6 flex flex-col gap-3">
                 <header>
                   <span className="font-mono text-mono-md uppercase">
-                    {p.sector} · {p.scale} · {p.phase}
+                    {p.label}
                   </span>
                   <h3 className="font-headline text-title-lg">{p.title}</h3>
                 </header>
