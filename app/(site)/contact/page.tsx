@@ -9,8 +9,8 @@ export default function Contact() {
         label="Company contacts"
         title="Contact Visen."
         description="Speak with our team about a build, request a proposal, or arrange a consultation."
-        image="northgate-hub"
-        alt="Exterior of the Northgate Logistics Hub"
+        image="visen-site-overview"
+        alt="Site overview of concrete and blockwork construction"
         target="enquiries"
         action="Get in touch"
       />

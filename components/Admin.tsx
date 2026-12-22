@@ -259,7 +259,25 @@ export default function Admin({ mode, projects, bookings }: Props) {
                   </label>
                   <label className="field md:col-span-2">
                     Project photograph
-                    <select name="image" defaultValue={editing?.image || ""}>
+                    <select
+                      name="image"
+                      defaultValue={
+                        editing?.image &&
+                        !projectPhotos.some(
+                          (photo) => photo.image === editing.image,
+                        )
+                          ? "retain"
+                          : editing?.image || ""
+                      }
+                    >
+                      {editing?.image &&
+                        !projectPhotos.some(
+                          (photo) => photo.image === editing.image,
+                        ) && (
+                          <option value="retain">
+                            Keep existing homepage photo
+                          </option>
+                        )}
                       <option value="">No photograph</option>
                       {projectPhotos.map((photo) => (
                         <option key={photo.image} value={photo.image}>

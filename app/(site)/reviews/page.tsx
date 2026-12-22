@@ -9,8 +9,8 @@ export default function ReviewsPage() {
         label="Client reviews"
         title="The client perspective."
         description="Clients describe the decisions, communication, and construction work behind their projects."
-        image="ridgecrest-residence"
-        alt="Finished exterior of Ridgecrest Residence"
+        image="visen-street-elevation"
+        alt="Street view of a building under construction with projecting balconies"
         target="client-reviews"
         action="Read client reviews"
       />

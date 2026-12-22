@@ -5,8 +5,8 @@ import { services } from "@/lib/catalog";
 export const metadata = { title: "Services" };
 const scopes = [
   {
-    image: "kestrel-center",
-    caption: "Kestrel Commerce Center",
+    image: "visen-front-elevation",
+    caption: "Multi-storey blockwork and concrete frame",
     summary:
       "Turnkey construction for corporate offices, medical facilities, and mixed-use buildings, with open-book bidding and weekly schedule reporting.",
     features: [
@@ -16,8 +16,8 @@ const scopes = [
     scale: "$2M – $45M+",
   },
   {
-    image: "concrete-formwork",
-    caption: "Reinforcing steel and formwork",
+    image: "visen-reinforcement",
+    caption: "Steel reinforcement at a masonry wall",
     summary:
       "Self-performed foundations, post-tensioned slabs, board-formed architectural concrete, and heavy structural steel erection.",
     features: [
@@ -27,8 +27,8 @@ const scopes = [
     scale: "Self-performed",
   },
   {
-    image: "alder-pavilion",
-    caption: "Alder Civic Pavilion",
+    image: "visen-site-overview",
+    caption: "Timber supports and blockwork at the construction site",
     summary:
       "One team coordinates architectural design, BIM clash detection, permitting, and construction delivery from the earliest plans through occupancy.",
     features: [
@@ -38,8 +38,8 @@ const scopes = [
     scale: "Single contract",
   },
   {
-    image: "ridgecrest-residence",
-    caption: "Ridgecrest Residence",
+    image: "visen-terrace-render",
+    caption: "Architectural rendering of a residence with an open roof terrace",
     summary:
       "Custom homes in architectural concrete, steel, and sustainably sourced timber, built in close collaboration with your architect.",
     features: [
@@ -80,8 +80,8 @@ export default function ServicesPage() {
           </>
         }
         description="Commercial contracting, structural construction, and design-build delivery across the Pacific Northwest."
-        image="steel-core"
-        alt="Steel framing at a Visen construction site"
+        image="visen-beam-layout"
+        alt="Elevated view across a grid of reinforced concrete beams"
         target="capabilities"
         action="Explore our services"
       />

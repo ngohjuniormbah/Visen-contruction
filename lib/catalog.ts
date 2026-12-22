@@ -1,3 +1,4 @@
+import { latestViews } from "./latest-work";
 export const services = [
   "Commercial General Contracting",
   "Structural Concrete & Steel",
@@ -58,12 +59,7 @@ export const seedProjects = [
 ];
 export type Project = (typeof seedProjects)[number];
 
-export const projectPhotos = [
-  ["steel-core", "Structural steel"],
-  ["concrete-formwork", "Concrete formwork"],
-  ["commissioned-architecture", "Commercial facade"],
-  ["kestrel-center", "Kestrel Commerce Center"],
-  ["alder-pavilion", "Alder Civic Pavilion"],
-  ["ridgecrest-residence", "Ridgecrest Residence"],
-  ["northgate-hub", "Northgate Logistics Hub"],
-].map(([file, label]) => ({ image: "/images/" + file + ".webp", label }));
+export const projectPhotos = latestViews.map(([file, label, kind]) => ({
+  image: "/images/" + file + ".webp",
+  label: kind === "Architectural rendering" ? label + " (rendering)" : label,
+}));

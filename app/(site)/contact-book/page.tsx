@@ -13,8 +13,8 @@ export default async function ContactPage({
         label="Consultations"
         title="Plan your project."
         description="Request a 45-minute consultation with our estimating team to discuss the site, scope, and delivery schedule."
-        image="alder-pavilion"
-        alt="Timber and concrete elevation of the Alder Civic Pavilion"
+        image="visen-beam-layout"
+        alt="Concrete beams and timber supports viewed from above"
         target="consultation"
         action="Choose a consultation time"
       />

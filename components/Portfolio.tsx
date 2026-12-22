@@ -3,7 +3,7 @@ import LatestWork from "./LatestWork";
 import PageHero from "./PageHero";
 import { useState } from "react";
 import Link from "next/link";
-import { sectors, type Project } from "@/lib/catalog";
+import { projectPhotos, sectors, type Project } from "@/lib/catalog";
 export default function Portfolio({ projects }: { projects: Project[] }) {
   const [sector, setSector] = useState("All Sectors");
   const visible = projects.filter(
@@ -15,8 +15,8 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
         label="Project portfolio"
         title="Our projects."
         description="Explore commercial, civic, industrial, and residential construction through its structure, scale, and delivery stage."
-        image="kestrel-center"
-        alt="Kestrel Commerce Center facade"
+        image="visen-front-elevation"
+        alt="Front elevation of a multi-storey building under construction"
         target="latest-work"
         action="See our latest work"
       />
@@ -44,7 +44,7 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
         <div className="mt-8 capability-grid">
           {visible.map((p) => (
             <article key={p.code} className="group flex flex-col enter">
-              {p.image && (
+              {projectPhotos.some((photo) => photo.image === p.image) && (
                 <div className="relative overflow-hidden">
                   <img
                     className="h-72 w-full object-cover transition-transform duration-500 group-hover:scale-105"

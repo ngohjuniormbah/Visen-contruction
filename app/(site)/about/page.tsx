@@ -9,8 +9,8 @@ export default function About() {
         label="Company profile"
         title="Visen Construction."
         description="We deliver general contracting, structural concrete and steel, and integrated design-build services."
-        image="commissioned-architecture"
-        alt="Completed building with timber and concrete detailing"
+        image="visen-site-overview"
+        alt="Blockwork walls and timber supports on a Visen construction site"
         target="leadership"
         action="Meet our leadership"
       />

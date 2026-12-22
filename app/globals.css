@@ -698,7 +698,7 @@
   color: #fff;
   background:
     linear-gradient(90deg, #1b2623ed, #24302bd4 55%, #1c30296b),
-    url("/images/concrete-formwork.webp") center 55% / cover;
+    url("/images/visen-reinforcement.webp") center 55% / cover;
   padding: clamp(2rem, 4vw, 3.8rem);
 }
 .workspace-banner h1 {

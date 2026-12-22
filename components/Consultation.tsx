@@ -32,8 +32,16 @@ export default function Consultation({
         <div className="consult-grid">
           <aside className="office">
             <img
-              src="/images/alder-pavilion.webp"
-              alt="Concrete and timber facade of the Alder Civic Pavilion"
+              src={
+                compact
+                  ? "/images/alder-pavilion.webp"
+                  : "/images/visen-street-elevation.webp"
+              }
+              alt={
+                compact
+                  ? "Concrete and timber facade of the Alder Civic Pavilion"
+                  : "Street-side view of the concrete frame and masonry facade"
+              }
               loading="lazy"
             />
             <div className="office-info">

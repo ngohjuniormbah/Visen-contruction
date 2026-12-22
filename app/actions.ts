@@ -131,7 +131,8 @@ export async function manage(form: FormData) {
       scale.length > 50
     )
       return "Enter a title, sector, and scale.";
-    const image = field(form, "image"),
+    const choice = field(form, "image");
+    const image = action === "edit" && choice === "retain" ? null : choice,
       description = field(form, "description"),
       phase = field(form, "phase") || "In Progress";
     if (
@@ -142,7 +143,7 @@ export async function manage(form: FormData) {
       return "Check the project details.";
     if (action === "edit") {
       const result = await query(
-        "UPDATE projects SET title=?, sector=?, image=?, description=?, phase=?, scale=? WHERE code=?",
+        "UPDATE projects SET title=?, sector=?, image=COALESCE(?, image), description=?, phase=?, scale=? WHERE code=?",
         title,
         sector,
         image,
