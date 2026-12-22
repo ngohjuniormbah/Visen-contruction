@@ -189,9 +189,28 @@ export default async function Page() {
             Our Projects
           </h2>
           <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            Recent commercial, civic, industrial, and custom residential
-            structures built across the Pacific Northwest.
+            Explore our latest site work and selected projects.
           </p>
+        </div>
+        <div className="latest-teaser journal-dark">
+          <img
+            src="/images/visen-site-overview.webp"
+            alt="Current site with blockwork walls and timber supports"
+            loading="lazy"
+            width={1080}
+            height={810}
+          />
+          <div>
+            <p className="eyeline">Latest work · Nearing completion</p>
+            <h3>From the site</h3>
+            <p>
+              See the concrete frame, masonry elevations, and reinforcement
+              details alongside an architectural rendering.
+            </p>
+            <Link className="hero-link" href="/our-projects#latest-work">
+              View construction progress →
+            </Link>
+          </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           {projects.slice(0, 4).map((p) => (

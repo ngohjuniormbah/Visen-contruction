@@ -1,4 +1,5 @@
 "use client";
+import LatestWork from "./LatestWork";
 import PageHero from "./PageHero";
 import { useState } from "react";
 import Link from "next/link";
@@ -16,9 +17,10 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
         description="Explore commercial, civic, industrial, and residential construction through its structure, scale, and delivery stage."
         image="kestrel-center"
         alt="Kestrel Commerce Center facade"
-        target="portfolio"
-        action="Browse the portfolio"
+        target="latest-work"
+        action="See our latest work"
       />
+      <LatestWork />
       <section id="portfolio" className="journal-wrap">
         <div className="journal-heading">
           <h2 className="editorial-title">Selected work</h2>

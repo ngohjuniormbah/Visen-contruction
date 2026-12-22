@@ -1,3 +1,4 @@
+import { latestViews } from "@/lib/latest-work";
 import PageHero from "@/components/PageHero";
 import { photographs } from "@/lib/editorial";
 export const metadata = { title: "Site Gallery" };
@@ -8,8 +9,8 @@ export default function Gallery() {
         label="Site gallery"
         title="Construction in detail."
         description="A photographic record of structural work, materials, and completed buildings."
-        image="concrete-formwork"
-        alt="Steel reinforcement prepared for a concrete pour"
+        image="visen-beam-layout"
+        alt="Overhead view of the concrete beam layout and timber supports"
         target="photographs"
         action="View the photographs"
       />
@@ -18,15 +19,22 @@ export default function Gallery() {
           <h2 className="editorial-title">Field photographs</h2>
         </div>
         <div className="capability-grid">
-          {photographs.map(([image, title, category, alt]) => (
+          {[
+            ...latestViews.filter((view) => view[2] === "Site photograph"),
+            ...photographs,
+          ].map(([image, title, category, alt]) => (
             <figure key={image}>
-              <div className="service-image">
+              <a
+                className="service-image block"
+                href={"/images/" + image + ".webp"}
+                aria-label={"Open full photograph: " + title}
+              >
                 <img
                   src={"/images/" + image + ".webp"}
                   loading="lazy"
                   alt={alt}
                 />
-              </div>
+              </a>
               <figcaption className="cap-body">
                 <span className="eyeline">{category}</span>
                 <h3>{title}</h3>
