@@ -1,0 +1,773 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-light-surface text-light-on-surface font-body text-body-lg antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #795746;
+    outline-offset: 4px;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  footer nav a:hover {
+    text-decoration: underline;
+  }
+}
+@layer components {
+  .primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-white font-label text-label-lg px-5 py-2.5 transition hover:bg-light-primary-container;
+  }
+  .pill {
+    @apply rounded-full bg-white border border-light-outline-variant font-label text-label-lg px-4 py-2 hover:border-light-primary transition-colors;
+  }
+  .pill[aria-pressed="true"] {
+    @apply text-white bg-light-primary border-light-primary;
+  }
+  .card {
+    @apply bg-white rounded-md border border-light-outline-variant;
+  }
+  .badge {
+    @apply inline-block rounded bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm whitespace-nowrap;
+  }
+  .pending {
+    @apply bg-warning-container text-on-warning-container;
+  }
+  .field {
+    @apply flex flex-col gap-1.5 font-label text-label-lg min-w-0;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    @apply w-full min-w-0 rounded border border-light-outline-variant bg-white px-3.5 py-2.5 text-body-md font-body text-light-on-surface focus:border-light-primary;
+  }
+  .field input.pl-10 {
+    padding-left: 2.5rem;
+  }
+  .field input[type="date"] {
+    @apply font-mono;
+    min-height: 44px;
+  }
+  .slot {
+    @apply block text-center rounded-full border border-light-outline-variant py-2.5 font-mono text-mono-md peer-checked:bg-light-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-light-primary;
+  }
+  .notice {
+    @apply flex gap-2 items-center bg-success-container text-on-success-container rounded border border-success p-3 text-body-md;
+  }
+  .site-nav {
+    @apply hidden lg:flex items-center gap-5 xl:gap-6;
+  }
+  .site-nav a {
+    @apply font-label text-label-lg py-1 text-light-on-surface-variant border-b-2 border-transparent hover:text-light-primary;
+  }
+  .site-nav a[aria-current="page"] {
+    @apply text-light-primary border-light-primary;
+  }
+  .image-detail {
+    @apply absolute inset-x-0 bottom-0 bg-black/70 text-white px-5 py-3 font-mono text-mono-md opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity;
+  }
+  .table-action {
+    @apply text-light-primary font-label text-label-lg hover:underline;
+  }
+  table {
+    @apply w-full text-left text-body-md;
+  }
+  th {
+    @apply bg-light-surface-container text-light-on-surface-variant font-label text-label-sm uppercase px-5 py-3.5;
+  }
+  td {
+    @apply px-5 py-4 border-t border-light-outline-variant;
+  }
+  .skip {
+    @apply fixed z-50 top-2 left-2 bg-white rounded p-2 -translate-y-20 focus:translate-y-0;
+  }
+}
+@media (max-width: 1023px) {
+  .site-nav.mobile-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    background: #f5f4f2;
+    padding: 0.5rem 1.25rem 1rem;
+    box-shadow: 0 15px 25px #20150c20;
+  }
+  .site-nav a {
+    padding: 0.65rem 0.25rem;
+  }
+}
+@media (max-width: 420px) {
+  .small-cta {
+    font-size: 12px;
+    padding: 0.55rem 0.65rem;
+  }
+  .slot {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > img {
+    animation: settle 1.7s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+  .hero h1,
+  .hero p,
+  .hero .pt-2,
+  .enter {
+    animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  }
+  .hero p {
+    animation-delay: 90ms;
+  }
+  .hero .pt-2 {
+    animation-delay: 160ms;
+  }
+  .primary,
+  a.rounded-full {
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease;
+  }
+  @media (hover: hover) {
+    .primary:hover,
+    a.rounded-full:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .group:hover img {
+    transform: none;
+  }
+}
+
+/* Public editorial layouts */
+.journal-wrap {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 6vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+}
+.journal-heading,
+.consult-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.editorial-title,
+.service-hero h1 {
+  font-family: "Instrument Sans Variable", sans-serif;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  font-size: clamp(2.6rem, 5.2vw, 4.9rem);
+}
+.eyeline {
+  display: block;
+  font:
+    500 0.73rem/1.5 "Red Hat Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.journal-dark,
+.office {
+  color: #f8f4ed;
+  background: #262c29;
+}
+.service-page,
+.consultation {
+  background: #f7f5ef;
+}
+.service-hero {
+  position: relative;
+  isolation: isolate;
+  background: #282c29;
+  color: white;
+}
+.service-hero > img {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+}
+.service-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 28, 26, 0.94),
+    rgba(20, 28, 26, 0.76) 40%,
+    rgba(20, 28, 26, 0.17)
+  );
+}
+.service-hero .journal-wrap {
+  padding-block: clamp(4.3rem, 8vw, 8rem);
+}
+.service-hero h1 {
+  font-size: clamp(3.2rem, 7.5vw, 7rem);
+  margin-block: 1rem 1.5rem;
+}
+.service-hero p:not(.eyeline) {
+  max-width: 32rem;
+  color: #edece6;
+}
+.hero-link,
+.cap-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid currentColor;
+  font-family: "Instrument Sans Variable", sans-serif;
+  font-weight: 650;
+}
+.hero-link {
+  margin-top: 2rem;
+}
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 3.5vw, 3rem);
+}
+.service-image {
+  overflow: hidden;
+}
+.service-image img {
+  width: 100%;
+  aspect-ratio: 2.2;
+  object-fit: cover;
+}
+.cap-body {
+  padding-top: 1.45rem;
+}
+.cap-body .eyeline {
+  color: #784d38;
+}
+.cap-body h3,
+.office h2,
+.booking-sheet h2,
+.phase-list h3 {
+  font-family: "Instrument Sans Variable", sans-serif;
+  font-weight: 590;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.55rem, 2.4vw, 2.2rem);
+  line-height: 1.13;
+}
+.cap-body h3 {
+  margin: 0.5rem 0 0.85rem;
+}
+.cap-body p,
+.cap-body ul {
+  color: #525953;
+}
+.cap-body li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.91rem;
+}
+.cap-body li svg {
+  flex-shrink: 0;
+  color: #734c36;
+}
+.cap-body ul {
+  margin: 1rem 0;
+}
+.cap-body a {
+  color: #5c3d2e;
+}
+.phase-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  counter-reset: phase;
+}
+.phase-list li {
+  border-top: 1px solid #718078;
+  padding-top: 1.2rem;
+  counter-increment: phase;
+}
+.phase-list li::before {
+  content: "Phase " counter(phase, decimal-leading-zero);
+  text-transform: uppercase;
+  font:
+    500 0.75rem "Red Hat Mono",
+    monospace;
+  color: #c9bca8;
+}
+.phase-list h3 {
+  font-size: 1.4rem;
+  margin: 1rem 0 0.7rem;
+}
+.phase-list p {
+  color: #d4dbd3;
+  font-size: 0.94rem;
+}
+.round-control {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 1px solid #a0ada4;
+}
+.round-control:hover {
+  background: #454e48;
+}
+.gallery-stage {
+  position: relative;
+  background: #303733;
+  isolation: isolate;
+}
+.gallery-stage img {
+  width: 100%;
+  height: clamp(18rem, 40vw, 32rem);
+  object-fit: cover;
+}
+.gallery-stage figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4rem clamp(1rem, 3vw, 2.5rem) 1.4rem;
+  background: linear-gradient(transparent, #101612df);
+}
+.gallery-stage strong {
+  display: block;
+  margin-top: 0.25rem;
+  font:
+    550 clamp(1.65rem, 3vw, 2.8rem)/1.15 "Instrument Sans Variable",
+    sans-serif;
+}
+.gallery-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.15rem;
+}
+.gallery-picker button {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  text-align: left;
+  opacity: 0.68;
+  font:
+    550 0.92rem/1.3 "Instrument Sans Variable",
+    sans-serif;
+}
+.gallery-picker button[aria-pressed="true"],
+.gallery-picker button:hover {
+  opacity: 1;
+}
+.gallery-picker button[aria-pressed="true"] span {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.gallery-picker img {
+  width: 4.6rem;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.reviews-band {
+  background: #e5dfd2;
+  color: #272e29;
+}
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) 1.65fr;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+.review-picker {
+  display: grid;
+  margin-top: 2rem;
+}
+.review-picker button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 0.8rem 0.15rem;
+  border-bottom: 1px solid #b4b4a7;
+  font-weight: 600;
+}
+.review-picker small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: #50594f;
+}
+.review-picker button svg {
+  opacity: 0;
+}
+.review-picker button[aria-pressed="true"] svg {
+  opacity: 1;
+}
+.review-quote {
+  font:
+    500 clamp(1.6rem, 2.8vw, 2.7rem)/1.22 "Instrument Sans Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.review-quote > span {
+  display: block;
+  font:
+    6rem/0.72 Georgia,
+    serif;
+  color: #785941;
+}
+.review-quote footer {
+  margin-top: 1.5rem;
+  font:
+    500 0.78rem/1.5 "Red Hat Mono",
+    monospace;
+  letter-spacing: 0;
+}
+.consult-intro .eyeline {
+  color: #785941;
+  margin-bottom: 1rem;
+}
+.consult-intro > p {
+  max-width: 24rem;
+  color: #505951;
+}
+.consult-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.office > img {
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.office-info {
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+}
+.office-info h2 {
+  margin-bottom: 1.25rem;
+}
+.office-info a,
+.office-info address,
+.office-info p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+.office-info a {
+  align-items: center;
+  width: fit-content;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.6rem;
+}
+.office-info svg {
+  flex-shrink: 0;
+}
+.office-info a:hover {
+  text-decoration: underline;
+}
+.office-info address,
+.office-info p {
+  font-style: normal;
+  color: #d9ded7;
+  font-size: 0.9rem;
+}
+.office-info address {
+  margin: 1.4rem 0 0.6rem;
+}
+.booking-sheet {
+  background: white;
+  padding: clamp(1.25rem, 3.4vw, 3.3rem);
+  box-shadow: 0 10px 48px #3a352709;
+}
+.booking-sheet > h2 {
+  margin-bottom: 1.65rem;
+}
+.booking-flow {
+  display: grid;
+  gap: 1.5rem;
+}
+.booking-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+.booking-fields[hidden] {
+  display: none;
+}
+.booking-flow .field input,
+.booking-flow .field textarea,
+.booking-flow .field select {
+  background: #f8f8f4;
+  border-color: #d1d4c9;
+  border-radius: 4px;
+}
+.booking-progress {
+  display: flex;
+  gap: 0.6rem;
+}
+.booking-progress span {
+  flex: 1;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid #d9dacf;
+  font:
+    550 0.83rem "Instrument Sans Variable",
+    sans-serif;
+  color: #63685f;
+}
+.booking-progress span[aria-current="step"] {
+  border-color: #694738;
+  color: #583a28;
+}
+.booking-flow > .md\:col-span-2 {
+  grid-column: auto;
+}
+@media (max-width: 800px) {
+  .consult-intro {
+    align-items: start;
+    flex-direction: column;
+  }
+  .consult-grid {
+    grid-template-columns: 1fr;
+  }
+  .booking-sheet {
+    grid-row: 1;
+  }
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+  .phase-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery-picker button {
+    display: grid;
+  }
+  .gallery-picker img {
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .capability-grid,
+  .booking-fields {
+    grid-template-columns: 1fr;
+  }
+  .service-hero::before {
+    background: linear-gradient(90deg, #18211dec, #18211d80);
+  }
+  .gallery-picker {
+    gap: 0.55rem;
+  }
+  .gallery-picker button {
+    font-size: 0.7rem;
+    align-content: start;
+  }
+  .phase-list {
+    grid-template-columns: 1fr;
+  }
+  .review-picker {
+    margin-top: 1.1rem;
+  }
+}
+.booking-fields > fieldset,
+.booking-fields > label:has(textarea) {
+  grid-column: 1/-1;
+}
+
+.section-link {
+  display: inline-block;
+  margin: 1.15rem 0 0.5rem;
+  font-family: "Instrument Sans Variable", sans-serif;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.profile-spread,
+.review-record {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.profile-spread .eyeline {
+  margin-bottom: 0.8rem;
+}
+.profile-spread .cap-body a {
+  margin-top: 1rem;
+}
+.contact-lines {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 2rem;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.contact-lines a:hover {
+  text-decoration: underline;
+}
+.company-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.company-metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  border-top: 1px solid #758177;
+  padding-top: 1rem;
+}
+.company-metrics dd {
+  font:
+    550 clamp(2rem, 4vw, 4rem)/1.2 "Instrument Sans Variable",
+    sans-serif;
+}
+.review-record {
+  grid-template-columns: 1fr 2.1fr;
+  border-top: 1px solid #c5c9be;
+  padding: 2rem 0;
+}
+.review-record:first-of-type {
+  margin-top: 2.25rem;
+}
+.review-record figcaption strong {
+  font:
+    600 1.3rem "Instrument Sans Variable",
+    sans-serif;
+}
+.review-record figcaption .eyeline {
+  margin-top: 0.45rem;
+}
+.review-record blockquote {
+  font:
+    500 clamp(1.45rem, 2.4vw, 2.3rem)/1.28 "Instrument Sans Variable",
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.workspace-banner {
+  color: #fff;
+  background:
+    linear-gradient(90deg, #1b2623ed, #24302bd4 55%, #1c30296b),
+    url("/images/concrete-formwork.webp") center 55% / cover;
+  padding: clamp(2rem, 4vw, 3.8rem);
+}
+.workspace-banner h1 {
+  font:
+    550 clamp(2.4rem, 5vw, 4.8rem)/1.1 "Instrument Sans Variable",
+    sans-serif;
+  letter-spacing: -0.05em;
+  margin: 0.4rem 0 0.75rem;
+}
+.admin-workspace .card {
+  border-color: #d6d8d0;
+  border-radius: 5px;
+}
+@media (max-width: 700px) {
+  .profile-spread,
+  .review-record {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .company-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .site-nav.mobile-open {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #primary-nav a {
+    min-height: 44px;
+  }
+  button[aria-controls="primary-nav"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+  }
+}
+@media (max-width: 640px) {
+  .hero .pt-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+  .hero .pt-2 a {
+    min-height: 46px;
+  }
+  .booking-flow .field :is(input, select, textarea),
+  .admin-workspace .field :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .booking-flow button[type="submit"] {
+    width: 100%;
+    min-height: 46px;
+  }
+  .gallery-picker button {
+    min-height: 44px;
+  }
+  .admin-workspace th,
+  .admin-workspace td {
+    padding: 0.7rem 0.85rem;
+  }
+  .admin-workspace .table-action {
+    min-height: 44px;
+  }
+  .section-link {
+    padding-block: 0.45rem;
+  }
+}
