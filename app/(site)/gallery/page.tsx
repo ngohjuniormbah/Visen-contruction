@@ -1,4 +1,4 @@
-import { latestViews } from "@/lib/latest-work";
+import { galleryViews } from "@/lib/latest-work";
 import PageHero from "@/components/PageHero";
 export const metadata = { title: "Site Gallery" };
 export default function Gallery() {
@@ -7,18 +7,18 @@ export default function Gallery() {
       <PageHero
         label="Site gallery"
         title="Construction in detail."
-        description="Site photographs and an architectural rendering from Visen’s latest work."
+        description="Explore Visen’s residential designs and photographs from the construction site."
         image="visen-beam-layout"
         alt="Overhead view of the concrete beam layout and timber supports"
         target="photographs"
-        action="View the photographs"
+        action="View project images"
       />
       <section id="photographs" className="journal-wrap">
         <div className="journal-heading">
           <h2 className="editorial-title">Project views</h2>
         </div>
         <div className="capability-grid">
-          {latestViews.map(([image, title, category, alt]) => (
+          {galleryViews.map(([image, title, category, alt]) => (
             <figure key={image}>
               <a
                 className="service-image block"

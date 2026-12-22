@@ -34,12 +34,12 @@ export default function Consultation({
             <img
               src={
                 compact
-                  ? "/images/alder-pavilion.webp"
+                  ? "/images/visen-apartment-court.webp"
                   : "/images/visen-street-elevation.webp"
               }
               alt={
                 compact
-                  ? "Concrete and timber facade of the Alder Civic Pavilion"
+                  ? "Apartment building with illuminated balconies and a palm-lined lawn"
                   : "Street-side view of the concrete frame and masonry facade"
               }
               loading="lazy"

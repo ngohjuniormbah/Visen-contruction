@@ -9,6 +9,9 @@ export const metadata = { title: "Home" };
 const siteViewsByOriginalImage: Partial<
   Record<string, (typeof latestViews)[number]>
 > = {
+  "/images/steel-core.webp": latestViews[2],
+  "/images/concrete-formwork.webp": latestViews[4],
+  "/images/commissioned-architecture.webp": latestViews[1],
   "/images/kestrel-center.webp": latestViews[2],
   "/images/alder-pavilion.webp": latestViews[0],
   "/images/northgate-hub.webp": latestViews[5],

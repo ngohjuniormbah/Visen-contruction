@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { photographs, reviews } from "@/lib/editorial";
+import { featuredViews as photographs } from "@/lib/latest-work";
+import { reviews } from "@/lib/editorial";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -17,7 +18,7 @@ export function FieldGallery() {
               <button
                 key={d}
                 className="round-control"
-                aria-label={d < 0 ? "Previous photograph" : "Next photograph"}
+                aria-label={d < 0 ? "Previous image" : "Next image"}
                 onClick={() =>
                   setIndex(
                     (index + d + photographs.length) % photographs.length,
@@ -45,7 +46,7 @@ export function FieldGallery() {
         <Link className="section-link" href="/gallery">
           View full gallery →
         </Link>
-        <div className="gallery-picker" aria-label="Select gallery photograph">
+        <div className="gallery-picker" aria-label="Select gallery image">
           {photographs.map(([src, label], i) => (
             <button
               key={src}

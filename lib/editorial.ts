@@ -1,29 +1,3 @@
-export const photographs = [
-  [
-    "steel-core",
-    "Steel & core erection",
-    "Construction",
-    "Exposed structural steel and the concrete core of a multi-story building.",
-  ],
-  [
-    "concrete-formwork",
-    "Rebar & formwork",
-    "Construction",
-    "Reinforcing steel and formwork prepared for a concrete pour.",
-  ],
-  [
-    "ridgecrest-residence",
-    "Concrete & walnut",
-    "Residential",
-    "The finished concrete and walnut exterior at Ridgecrest Residence.",
-  ],
-  [
-    "commissioned-architecture",
-    "Completed facade",
-    "Commercial",
-    "A finished commercial building with a timber canopy.",
-  ],
-];
 export const reviews = [
   [
     "Marcus Vance",

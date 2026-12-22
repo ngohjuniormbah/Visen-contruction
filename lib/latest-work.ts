@@ -36,3 +36,32 @@ export const latestViews = [
     "Steel reinforcement beside a blockwork wall lined with black sheeting.",
   ],
 ] as const;
+
+export const featuredViews = [
+  [
+    "visen-site-crew",
+    "Crew at work",
+    "Construction site",
+    "A crew works in front of a concrete and blockwork building under construction.",
+  ],
+  [
+    "visen-balcony-residence",
+    "Garden balconies",
+    "Residential design",
+    "A four-storey residence with a hipped roof and glass balconies overlooking a garden.",
+  ],
+  [
+    "visen-apartment-court",
+    "Apartments at dusk",
+    "Residential design",
+    "Illuminated balconies overlook a palm-lined lawn beside an apartment building.",
+  ],
+  [
+    "visen-sunset-facade",
+    "Street facade at sunset",
+    "Residential design",
+    "A narrow charcoal facade with stacked balconies and a covered parking bay at sunset.",
+  ],
+] as const;
+
+export const galleryViews = [...featuredViews, ...latestViews];
